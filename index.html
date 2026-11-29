@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#02030c" />
+    <meta name="description" content="Everon: design and IT services. Illustration, comic art, web design and development, 3D printing, soft toys and fursuits." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      (function () {
+        var saved = null
+        try { saved = localStorage.getItem('everon-theme') } catch (e) {}
+        var light = window.matchMedia('(prefers-color-scheme: light)').matches
+        document.documentElement.dataset.theme = saved || (light ? 'light' : 'dark')
+      })()
+    </script>
+    <title>Everon | Design / IT Services</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
