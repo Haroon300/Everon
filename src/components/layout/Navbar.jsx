@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Menu, X } from 'lucide-react'
 import LogoMark from '../brand/LogoMark.jsx'
 import Wordmark from '../brand/Wordmark.jsx'
 import AnimatedUnderlineText from '../ui/AnimatedUnderlineText.jsx'
@@ -17,8 +18,8 @@ export default function Navbar() {
         </a>
         <div className="flex items-center gap-2 md:order-last">
           <ThemeToggle />
-          <button className="rounded-lg border border-electric/40 px-3 py-1.5 md:hidden" onClick={() => setOpen(!open)} aria-expanded={open}>
-            {open ? 'Close' : 'Menu'}
+          <button type="button" aria-label={open ? 'Close menu' : 'Open menu'} className="grid size-10 place-items-center rounded-full border border-electric/40 text-electric md:hidden" onClick={() => setOpen(!open)} aria-expanded={open}>
+            {open ? <X className="size-5" aria-hidden="true" /> : <Menu className="size-5" aria-hidden="true" />}
           </button>
         </div>
         <ul className={`${open ? 'flex' : 'hidden'} absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto flex-col gap-5 bg-void p-6 md:static md:mr-5 md:ml-auto md:flex md:flex-row md:bg-transparent md:p-0`}>

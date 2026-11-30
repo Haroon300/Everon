@@ -4,23 +4,23 @@ import { useEffect, useRef, useState } from 'react'
 import Section from '../layout/Section.jsx'
 import { gallery } from '../../data/gallery.js'
 
-// Drag or swipe the 3D wheel. It turns slowly on its own until touched.
+// Drag or swipe the 3D wheel. It keeps turning, pausing only while being held.
 export default function GalleryWheel() {
   const items = gallery.slice(0, 16)
   const step = 360 / Math.max(items.length, 8)
   const radius = Math.round(100 / Math.tan((step * Math.PI) / 360)) + 20
   const [angle, setAngle] = useState(0)
-  const [touched, setTouched] = useState(false)
   const lastX = useRef(null)
 
   useEffect(() => {
-    if (touched || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const timer = setInterval(() => setAngle((a) => a - 0.25), 40)
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const timer = setInterval(() => {
+      if (lastX.current === null) setAngle((a) => a - 0.25)
+    }, 40)
     return () => clearInterval(timer)
-  }, [touched])
+  }, [])
 
   const down = (e) => {
-    setTouched(true)
     lastX.current = e.clientX
     e.currentTarget.setPointerCapture(e.pointerId)
   }
@@ -31,13 +31,13 @@ export default function GalleryWheel() {
     setAngle((a) => a + delta * 0.3)
   }
   const up = () => { lastX.current = null }
-  const turn = (dir) => { setTouched(true); setAngle((a) => a + dir * step) }
+  const turn = (dir) => setAngle((a) => a + dir * step)
 
   return (
     <Section id="featured" eyebrow="Featured work" title="Drag to explore" className="overflow-hidden">
       <Reveal effect="zoom">
       <div
-        onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}
+        onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} onLostPointerCapture={up}
         className="relative h-64 touch-pan-y sm:h-80 select-none [perspective:1100px]"
       >
         <div
