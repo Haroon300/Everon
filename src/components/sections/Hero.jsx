@@ -32,10 +32,10 @@ export default function Hero() {
           <a href="#gallery" className="panel px-6 py-3 font-bold">View gallery</a>
         </div>
       </div>
-      <FloatingCard className="absolute top-32 left-[6%] hidden xl:block">💥 Comic Art</FloatingCard>
-      <FloatingCard delay={-2} className="absolute top-44 right-[7%] hidden xl:block">🖨️ 3D Printing</FloatingCard>
-      <FloatingCard delay={-4} className="absolute bottom-40 left-[10%] hidden xl:block">🧸 Soft Toys</FloatingCard>
-      <FloatingCard delay={-1} className="absolute right-[10%] bottom-52 hidden xl:block">🖥️ Web Development</FloatingCard>
+      <FloatingCard className="absolute top-32 left-[6%] hidden xl:block">Comic Art</FloatingCard>
+      <FloatingCard delay={-2} className="absolute top-44 right-[7%] hidden xl:block">3D Printing</FloatingCard>
+      <FloatingCard delay={-4} className="absolute bottom-40 left-[10%] hidden xl:block">Soft Toys</FloatingCard>
+      <FloatingCard delay={-1} className="absolute right-[10%] bottom-52 hidden xl:block">Web Development</FloatingCard>
     </section>
   )
 }
