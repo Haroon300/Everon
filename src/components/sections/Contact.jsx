@@ -1,3 +1,4 @@
+import Reveal from '../effects/Reveal.jsx'
 import Section from '../layout/Section.jsx'
 import AnimatedShinyText from '../ui/AnimatedShinyText.jsx'
 import { services } from '../../data/services.js'
@@ -16,6 +17,7 @@ export default function Contact() {
 
   return (
     <Section id="contact" eyebrow="Contact" title={<>Got something <AnimatedShinyText>in mind?</AnimatedShinyText></>}>
+      <Reveal effect="zoom">
       <form onSubmit={send} className="panel mx-auto grid max-w-2xl gap-4 p-7">
         <label>Your name<input name="name" required className={field} /></label>
         <label>Service
@@ -29,6 +31,7 @@ export default function Contact() {
           Or write to <a className="block break-all text-ice underline" href={`mailto:${site.email}`}>{site.email}</a>
         </p>
       </form>
+      </Reveal>
     </Section>
   )
 }

@@ -4,7 +4,7 @@ import AnimatedLoadingSkeleton from './AnimatedLoadingSkeleton.jsx'
 export default function GalleryItem({ item, onClick }) {
   const [loaded, setLoaded] = useState(false)
   return (
-    <button onClick={onClick} className="group relative aspect-[4/5] overflow-hidden rounded-xl border border-electric/25">
+    <button onClick={onClick} className="group relative block w-full aspect-[4/5] overflow-hidden rounded-xl border border-electric/25">
       {!loaded && <AnimatedLoadingSkeleton className="absolute inset-0" />}
       <img src={item.src} alt={item.title} loading="lazy" onLoad={() => setLoaded(true)}
         className={`size-full object-cover transition duration-500 group-hover:scale-110 ${loaded ? 'opacity-100' : 'opacity-0'}`} />

@@ -60,3 +60,8 @@ They are not copies of the code on reactcomponents.com.
 ## Before publishing
 - Replace the sample reviews.
 - Check the service, FAQ and blog wording matches what you really offer.
+
+## Icons and scroll effects
+- Icons come from lucide-react (https://lucide.dev). Change a service icon in `src/data/services.js`.
+- Wrap anything in `<Reveal effect="up | left | right | zoom | flip">` to animate it on scroll.
+- Progress bar, parallax and back-to-top live in `components/effects/ScrollEffects.jsx`.

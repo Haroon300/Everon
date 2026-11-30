@@ -1,3 +1,5 @@
+import { ArrowLeft, ArrowRight } from 'lucide-react'
+import Reveal from '../effects/Reveal.jsx'
 import { useEffect, useRef, useState } from 'react'
 import Section from '../layout/Section.jsx'
 import { gallery } from '../../data/gallery.js'
@@ -33,6 +35,7 @@ export default function GalleryWheel() {
 
   return (
     <Section id="featured" eyebrow="Featured work" title="Drag to explore" className="overflow-hidden">
+      <Reveal effect="zoom">
       <div
         onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}
         className="relative h-64 touch-pan-y sm:h-80 select-none [perspective:1100px]"
@@ -50,11 +53,12 @@ export default function GalleryWheel() {
           ))}
         </div>
       </div>
-      <div className="mt-6 flex justify-center gap-3">
-        <button className="panel px-5 py-2" onClick={() => turn(1)} aria-label="Previous artwork">←</button>
+      </Reveal>
+      <Reveal className="mt-6 flex justify-center gap-3">
+        <button className="panel px-5 py-2" onClick={() => turn(1)} aria-label="Previous artwork"><ArrowLeft className="size-5" aria-hidden="true" /></button>
         <a href="#gallery" className="btn-primary">Full gallery</a>
-        <button className="panel px-5 py-2" onClick={() => turn(-1)} aria-label="Next artwork">→</button>
-      </div>
+        <button className="panel px-5 py-2" onClick={() => turn(-1)} aria-label="Next artwork"><ArrowRight className="size-5" aria-hidden="true" /></button>
+      </Reveal>
     </Section>
   )
 }

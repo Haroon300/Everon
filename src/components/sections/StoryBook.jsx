@@ -1,3 +1,4 @@
+import Reveal from '../effects/Reveal.jsx'
 import Section from '../layout/Section.jsx'
 import Book from '../ui/Book.jsx'
 
@@ -11,7 +12,7 @@ const pages = [
 export default function StoryBook() {
   return (
     <Section id="process" eyebrow="Our process" title="From idea to delivery">
-      <Book title="The Everon Way" pages={pages} />
+      <Reveal effect="flip"><Book title="The Everon Way" pages={pages} /></Reveal>
     </Section>
   )
 }

@@ -1,3 +1,4 @@
+import Reveal from '../effects/Reveal.jsx'
 import { useState } from 'react'
 import Section from '../layout/Section.jsx'
 import GalleryItem from '../ui/GalleryItem.jsx'
@@ -12,16 +13,20 @@ export default function ImageGallery() {
 
   return (
     <Section id="gallery" eyebrow="Portfolio" title="All Work">
-      <div className="mb-8 flex flex-wrap justify-center gap-3">
+      <Reveal className="mb-8 flex flex-wrap justify-center gap-3">
         {categories.map((c) => (
           <button key={c} onClick={() => setFilter(c)} aria-pressed={filter === c}
             className={`rounded-full border px-4 py-1.5 ${filter === c ? 'border-transparent bg-gradient-to-r from-royal to-violet text-white' : 'border-electric/30'}`}>
             {c}
           </button>
         ))}
-      </div>
+      </Reveal>
       <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
-        {shown.map((item, i) => <GalleryItem key={item.src} item={item} onClick={() => setActive(i)} />)}
+        {shown.map((item, i) => (
+          <Reveal key={item.src} effect="zoom" delay={(i % 4) * 90}>
+            <GalleryItem item={item} onClick={() => setActive(i)} />
+          </Reveal>
+        ))}
       </div>
       {active !== null && <Lightbox items={shown} index={active} onChange={setActive} onClose={() => setActive(null)} />}
     </Section>

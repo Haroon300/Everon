@@ -10,7 +10,7 @@ export default function Navbar() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-40 border-b border-electric/15 bg-void/80 backdrop-blur">
-      <nav className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3">
+      <nav className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3 transition-[padding] [[data-scrolled]_&]:py-1.5">
         <a href="#top" className="flex items-center gap-3" aria-label="Everon home">
           <LogoMark className="h-8" />
           <Wordmark className="h-3 sm:h-3.5" />

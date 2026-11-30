@@ -1,3 +1,4 @@
+import Reveal from '../effects/Reveal.jsx'
 import Section from '../layout/Section.jsx'
 import DotPattern from '../effects/DotPattern.jsx'
 
@@ -14,11 +15,11 @@ export default function WhyEveron() {
       <DotPattern />
       <ol className="relative grid gap-5 md:grid-cols-2">
         {points.map(([title, text], i) => (
-          <li key={title} className="panel p-6">
+          <Reveal as="li" key={title} effect={i % 2 ? 'right' : 'left'} delay={(i % 2) * 100} className="panel p-6">
             <span className="font-display text-2xl text-electric">0{i + 1}</span>
             <h3 className="mt-3 text-base">{title}</h3>
             <p className="mt-2 text-slate-300">{text}</p>
-          </li>
+          </Reveal>
         ))}
       </ol>
     </Section>

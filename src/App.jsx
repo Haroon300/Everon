@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import LoaderOne from './components/ui/LoaderOne.jsx'
 import Navbar from './components/layout/Navbar.jsx'
 import Footer from './components/layout/Footer.jsx'
+import ScrollEffects from './components/effects/ScrollEffects.jsx'
 import CustomCursor from './components/effects/CustomCursor.jsx'
 import EffectsSwitcher from './components/effects/EffectsSwitcher.jsx'
 import Hero from './components/sections/Hero.jsx'
@@ -31,6 +32,7 @@ export default function App() {
   return (
     <>
       {loading && <LoaderOne />}
+      <ScrollEffects />
       <CustomCursor />
       <EffectsSwitcher />
       <Navbar />

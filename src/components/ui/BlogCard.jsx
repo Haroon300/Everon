@@ -1,3 +1,4 @@
+import { ArrowRight } from 'lucide-react'
 import { useState } from 'react'
 import LogoMark from '../brand/LogoMark.jsx'
 
@@ -14,7 +15,7 @@ export default function BlogCard({ post }) {
         <h3 className="mt-2 text-sm leading-6">{post.title}</h3>
         <p className="mt-3 text-slate-300">{open ? post.body : post.excerpt}</p>
         <button className="mt-4 font-bold text-ice" onClick={() => setOpen(!open)} aria-expanded={open}>
-          {open ? 'Show less' : 'Read more →'}
+          {open ? 'Show less' : <>Read more <ArrowRight className="ml-1 inline size-4" aria-hidden="true" /></>}
         </button>
       </div>
     </article>
